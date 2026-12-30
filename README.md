@@ -18,7 +18,7 @@ vault_file = "~/.minivault_store"
 vault_key = "~/.minivault_key"
 
 [common]
-grafana_url = "http://192.168.0.219:3000/"
+grafana_url = "http://mygrafana:3000/"
 
 [dev]
 grafana_user = "admin"
