@@ -4,6 +4,28 @@ A lightweight vault for config files. Keep your settings in `minivault.toml`;
 minivault moves passwords and tokens into an [age](https://age-encryption.org)-encrypted
 JSON file.
 
+## Install
+
+Linux (amd64, arm64) and macOS (arm64):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/jeroenflvr/minivault/main/install.sh | sh
+```
+
+Windows (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/jeroenflvr/minivault/main/install.ps1 | iex
+```
+
+The scripts download the latest release, verify its checksum and install to `~/.local/bin`
+or `%LOCALAPPDATA%\Programs\minivault`. No admin rights are needed. Run them again to update.
+Set `MINIVAULT_VERSION` or `MINIVAULT_INSTALL_DIR` to override the defaults:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/jeroenflvr/minivault/main/install.sh | MINIVAULT_VERSION=0.1.0 sh
+```
+
 ## Quick start
 
 ```sh

@@ -1,6 +1,6 @@
 [package]
 name = "minivault"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "A lightweight age-encrypted vault for config files"
 repository = "https://github.com/jeroenflvr/minivault"
