@@ -25,27 +25,28 @@ tasks:
       - cargo clippy --all-targets --locked -- -D warnings
 
   release:
-    desc: "Update the version, commit, tag and push, e.g. task release VERSION=0.2.0"
-    requires:
-      vars: [VERSION]
+    desc: Commit, tag and push the version set in Cargo.toml
+    vars:
+      VERSION:
+        sh: sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml
     preconditions:
       - sh: printf '%s' '{{.VERSION}}' | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'
-        msg: VERSION must look like 1.2.3
-      - sh: test -z "$(git status --porcelain)"
-        msg: Commit or stash your changes first
+        msg: The version in Cargo.toml must look like 1.2.3
+      - sh: test -z "$(git status --porcelain -- . ':!Cargo.toml' ':!Cargo.lock')"
+        msg: Commit or stash your changes first (only Cargo.toml and Cargo.lock may differ)
       - sh: test "$(git branch --show-current)" = main
         msg: Releases are made from main
       - sh: git remote get-url origin
         msg: "Add the remote first: git remote add origin git@github.com:jeroenflvr/minivault.git"
       - sh: '! git rev-parse -q --verify "refs/tags/v{{.VERSION}}"'
-        msg: Tag v{{.VERSION}} already exists
+        msg: v{{.VERSION}} is already released; raise the version in Cargo.toml first
     cmds:
+      # Brings the version in Cargo.lock in line with Cargo.toml.
+      - cargo update --workspace
       - task: lint
       - task: test
-      - sed -i.bak 's/^version = ".*"/version = "{{.VERSION}}"/' Cargo.toml && rm Cargo.toml.bak
-      - cargo update --workspace --offline
       - git add Cargo.toml Cargo.lock
-      # The version is already right for a first release, so there may be nothing to commit.
+      # The version bump may already be committed, so there may be nothing to commit.
       - git diff --cached --quiet || git commit -m "Release v{{.VERSION}}"
       - git tag -a "v{{.VERSION}}" -m "v{{.VERSION}}"
       - git push --atomic origin main "v{{.VERSION}}"

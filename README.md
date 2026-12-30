@@ -109,8 +109,10 @@ Requires Rust and [go-task](https://taskfile.dev).
 task build
 task run -- list dev
 task test
-task release VERSION=0.2.0   # updates the version, commits, tags and pushes
+task release   # commits, tags and pushes the version in Cargo.toml
 ```
+
+To release, raise `version` in `Cargo.toml` and run `task release`.
 
 Pushing a tag makes GitHub Actions publish binaries for Linux (amd64, arm64),
 macOS (arm64) and Windows (amd64).
