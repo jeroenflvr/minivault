@@ -22,7 +22,7 @@ grafana_url = "http://192.168.0.219:3000/"
 
 [dev]
 grafana_user = "admin"
-grafana_pass = "admin"
+grafana_pass = "my_secret_admin_password"
 ```
 
 The next command encrypts `grafana_pass` and replaces it with `"<encrypted>"`:
