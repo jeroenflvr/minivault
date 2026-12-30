@@ -1,0 +1,21 @@
+[package]
+name = "minivault"
+version = "0.1.0"
+edition = "2024"
+description = "A lightweight age-encrypted vault for config files"
+repository = "https://github.com/jeroenflvr/minivault"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[dependencies]
+age = { version = "0.13.0", default-features = false }
+anyhow = "1.0.105"
+clap = { version = "4.6.10", default-features = false, features = ["std", "derive", "help", "usage", "error-context"] }
+serde_json = "1.0.157"
+tempfile = "3.27.0"
+toml_edit = "0.25.22"
